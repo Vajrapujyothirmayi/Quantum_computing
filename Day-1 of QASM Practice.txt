@@ -1,0 +1,22 @@
+// This program creats qubits.
+the qubits store quantum infor-
+mationclassical bit is created 
+to store measurement results //
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+//store quantum information
+qubit[4] q;
+
+//store measurement result
+bit[4] c;
+
+//measure the bits
+c[0] = measure q[0];
+c[1] = measure q[1];
+c[2] = measure q[2];
+
+
+
+
