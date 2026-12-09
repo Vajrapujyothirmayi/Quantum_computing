@@ -1,0 +1,237 @@
+//Quantum Programming using IBM cloud Platform
+
+
+//single qubit creation and measurement
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+c=measure q;
+
+//X gate(NOT)
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+x q[o];
+c=measure q;
+
+//Z gate(phase change)
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+z q[o];
+c=measure q;
+
+//Z gate(phase change)
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+x q[0];
+z q[0];
+c=measure q;
+
+//superposition
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+
+//y gate(phase & bit change)
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+y q[o];
+c=measure q;
+
+//apply h twice
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+h q[0];
+c=measure q;
+
+//Z b/w 2 H gates
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+z q[o];
+h q[0];
+c=measure q;
+
+//Z b/w 2 H gates
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+s q[o];
+h q[0];
+c=measure q;
+
+//t b/w 2 H gates
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+t q[o];
+h q[0];
+c=measure q;
+
+//qubit 0 with 75% and 1 with 25%
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+//h q[0];
+t q[o];
+h q[0];
+t q[o];
+h q[o];//
+//Ry (theta) tilt the qubit by chosen angle
+ry(pi/3) q[0];
+
+
+//equal blend using rotation gate
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+rx(pi/2) q[0];
+
+//flip a bit using rotation gate
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+ry(pi) q[0];
+
+//apply rx(pi/2) to |0>
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+rx(pi/2) q[0];
+c=measure q;
+
+//apply rz to 0
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+//rz turns around vertical axis
+rz(pi/2) q[0];
+c=measure q;
+
+//make 2 independent fair coins
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+h q[o];
+h q[1];
+c=measure q;
+
+
+//set control to 1 and apply CNOT
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[o];
+//CNOT flips the target when the control is 1
+//control is q[0] and target is q[1]
+cx q[0], q[1];
+c=measure q;
+
+//apply CNOT with control left at 0
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+//CNOT flips the target when the control is 1
+//control is q[0] and target is q[1]
+cx q[0], q[1];
+c=measure q;
+
+//move the 1 from qubit 0 to qubit 1
+
+OPENQASM 3.0
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[o];
+swap q[0],q[1];
+c=measure q;
+
+
+//apply cz to |11>
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[o];
+x q[1];
+cz q[0],q[1];
+c=measure q;
+
+
+//create a bell state(|00> + |11>)/sqrt2
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+h q[0];
+cx q[0],q[1];
+c=measure q;
+
+//create a bell state(|00> - |11>)/sqrt2
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+x q[0];
+h q[0];
+cx q[0],q[1];
+c=measure q;
+
+//create a bell pair and then un-entangle it back to |00>
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+h q[0];
+cx q[0],q[1];
+cx q[0],q[1];
+h q[0];
+c=measure q;
+
+//entangle 3 qubits so they are all 0 or 1
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[3] q;
+bit[3] c;
+h q[0];
+cx q[0],q[1];
+cx q[1],q[2];
+c=measure q;
+
+//uniform superposition of 3 qubits
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[3] q;
+bit[3] c;
+h q[0];
+h q[1];
+h q[2];
+c=measure q;
