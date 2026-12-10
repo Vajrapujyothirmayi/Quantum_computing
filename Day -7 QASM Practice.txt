@@ -1,0 +1,165 @@
+// Create a qubit in |-> state using X and H gates
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+x q[0];
+h q[0];
+c[0] = measure q[0];
+
+
+// Create a qubit in |+i> state using H and S gates
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+s q[0];
+c[0] = measure q[0];
+
+
+// Apply X gate three times and observe the final qubit state
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+x q[0];
+x q[0];
+x q[0];
+c[0] = measure q[0];
+
+
+
+// Create a qubit with 75% probability of 0 and 25% probability of 1 using RY
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+ry(pi/3) q[0];
+c[0] = measure q[0];
+
+
+
+// Create a qubit with 10% probability of 0 and 90% probability of 1
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+ry(2*asin(sqrt(0.9))) q[0];
+c[0] = measure q[0];
+
+
+
+// Apply phase rotation of pi/3 to a qubit in superposition
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+p(pi/3) q[0];
+h q[0];
+c[0] = measure q[0];
+
+
+
+// Prepare a qubit in superposition and measure it in the X basis
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+bit[1] c;
+h q[0];
+h q[0];
+c[0] = measure q[0];
+
+
+
+// Create an entangled state (|01> + |10>)/sqrt(2)
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+h q[0];
+x q[1];
+cx q[0], q[1];
+c = measure q;
+
+
+
+// Flip the third qubit only when the first two qubits are 1
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[3] q;
+bit[3] c;
+x q[0];
+x q[1];
+ccx q[0], q[1], q[2];
+c = measure q;
+
+
+
+// Swap two target qubits only when the control qubit is 1
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[3] q;
+bit[3] c;
+x q[0];
+x q[2];
+cswap q[0], q[1], q[2];
+c = measure q;
+
+
+
+// Entangle four qubits so that they are either all 0 or all 1
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[4] q;
+bit[4] c;
+h q[0];
+cx q[0], q[1];
+cx q[0], q[2];
+cx q[0], q[3];
+c = measure q;
+
+
+
+// Create an equal superposition of all 16 possible states
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[4] q;
+bit[4] c;
+h q[0];
+h q[1];
+h q[2];
+h q[3];
+c = measure q;
+
+
+
+// Encode classical message 10 using an entangled Bell pair
+
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit[2] c;
+// Create Bell pair
+h q[0];
+cx q[0], q[1];
+// Alice encodes 10 using Z
+z q[0];
+// Bob decodes
+cx q[0], q[1];
+h q[0];
+c = measure q;
+
