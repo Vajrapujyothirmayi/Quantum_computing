@@ -1,0 +1,513 @@
+Shor's Algorithm 
+
+1. Introduction
+
+Shor’s Algorithm is a quantum algorithm developed by mathematician Peter Shor in 1994. It is designed to factor large composite integers into their prime factors efficiently.
+
+Integer factorization is the process of finding two or more smaller integers whose product equals a given number.
+
+For example:
+
+[
+15 = 3 \times 5
+]
+
+While factoring small numbers is easy for classical computers, factoring very large integers can be computationally expensive.
+
+Shor’s Algorithm uses the principles of quantum computing, particularly superposition, quantum interference, and the Quantum Fourier Transform (QFT), to solve the integer factorization problem more efficiently than known classical factoring algorithms.
+
+It is particularly important in cryptography because the security of widely used RSA encryption depends on the difficulty of factoring large integers.
+
+2. Objective of Shor’s Algorithm
+
+The main objective of Shor’s Algorithm is to find the non-trivial prime factors of a given composite number.
+
+For example, if the input is:
+
+[
+N = 15
+]
+
+The algorithm aims to find:
+
+[
+15 = 3 \times 5
+]
+
+The algorithm converts the factorization problem into a period-finding problem, which can be solved using quantum computation.
+
+3. Important Definitions
+
+3.1 Integer Factorization
+
+Integer factorization is the process of expressing a composite number as a product of smaller prime numbers.
+
+Example:
+
+[
+21 = 3 \times 7
+]
+
+3.2 Prime Number
+
+A prime number is a positive integer greater than 1 that has exactly two factors: 1 and itself.
+
+Examples: 2, 3, 5, 7, 11.
+
+3.3 Composite Number
+
+A composite number is a positive integer greater than 1 that has more than two factors.
+
+Examples: 4, 6, 8, 9, 15.
+
+3.4 Coprime Numbers
+
+Two integers are coprime if their greatest common divisor (GCD) is 1.
+
+Example:
+
+[
+GCD(2,15)=1
+]
+
+Therefore, 2 and 15 are coprime.
+
+3.5 Greatest Common Divisor (GCD)
+
+GCD is the largest positive integer that divides two numbers without leaving a remainder.
+
+Example:
+
+[
+GCD(12,18)=6
+]
+
+In Shor’s Algorithm, GCD is used to calculate the factors of the input number.
+
+3.6 Modular Arithmetic
+
+Modular arithmetic is a mathematical operation that calculates the remainder after division.
+
+It is represented as:
+
+[
+a \bmod N
+]
+
+Example:
+
+[
+17 \bmod 5 = 2
+]
+
+Because 17 divided by 5 leaves a remainder of 2.
+
+Shor’s Algorithm uses modular arithmetic to calculate powers of a selected number modulo N.
+
+3.7 Period Finding
+
+Period finding is the process of identifying the smallest positive integer (r) for which:
+
+[
+a^r \bmod N = 1
+]
+
+Here:
+
+- (a) = selected integer coprime to N.
+- (N) = number to be factored.
+- (r) = period or order of a modulo N.
+
+Period finding is the most important part of Shor’s Algorithm.
+
+3.8 Superposition
+
+Superposition is a fundamental principle of quantum computing in which a qubit can exist in a combination of the states (|0\rangle) and (|1\rangle).
+
+It is represented as:
+
+[
+|\psi\rangle = \alpha|0\rangle+\beta|1\rangle
+]
+
+Where:
+
+[
+|\alpha|^2+|\beta|^2=1
+]
+
+Superposition allows quantum circuits to represent multiple input values in a single quantum state.
+
+3.9 Quantum Entanglement
+
+Entanglement is a quantum phenomenon in which two or more qubits become correlated so that their states cannot be described independently.
+
+It helps create correlations between the input and output registers during quantum computation.
+
+3.10 Quantum Fourier Transform (QFT)
+
+The Quantum Fourier Transform is a quantum operation that transforms a quantum state into its frequency representation.
+
+It helps identify periodic patterns in quantum states.
+
+Mathematically, for a register of dimension (Q):
+
+[
+QFT|x\rangle =
+\frac{1}{\sqrt Q}
+\sum_{y=0}^{Q-1}
+e^{2\pi ixy/Q}|y\rangle
+]
+
+In Shor’s Algorithm, QFT is used to extract information about the period of a modular function.
+
+3.11 Quantum Phase Estimation
+
+Quantum Phase Estimation (QPE) is a quantum technique used to estimate the phase associated with an eigenvalue of a unitary operator.
+
+It is closely related to period finding and can be used to understand the mathematical basis of Shor’s quantum procedure.
+
+3.12 Continued Fractions
+
+Continued fractions are a mathematical method used to approximate a real number as a fraction.
+
+In Shor’s Algorithm, the measured output from the quantum circuit is converted into a fraction. Continued fraction expansion helps estimate the unknown period (r).
+
+3.13 Modular Exponentiation
+
+Modular exponentiation means calculating powers of a number while taking the remainder after division by N.
+
+It is represented as:
+
+[
+f(x)=a^x \bmod N
+]
+
+This function is evaluated by the quantum circuit during the period-finding process.
+
+4. Working Principle of Shor’s Algorithm
+
+Shor’s Algorithm consists of two major parts:
+
+1. Classical computation
+
+- Selecting a suitable integer.
+- Calculating the GCD.
+- Checking the obtained period.
+- Extracting the final factors.
+
+2. Quantum computation
+
+- Preparing quantum registers.
+- Creating superposition.
+- Performing modular exponentiation.
+- Applying the Quantum Fourier Transform.
+- Measuring the quantum register to obtain information about the period.
+
+The quantum part helps solve the period-finding problem, while classical computation uses the result to calculate the factors.
+
+5. Steps Involved in Shor’s Algorithm
+
+Step 1: Select the Number to Factor
+
+Choose a composite integer N that needs to be factored.
+
+Example:
+
+[
+N=15
+]
+
+The objective is to find its non-trivial factors.
+
+Step 2: Choose a Random Integer
+
+Select an integer (a) such that:
+
+[
+1<a<N
+]
+
+Check whether:
+
+[
+GCD(a,N)=1
+]
+
+For example, choose:
+
+[
+a=2
+]
+
+Since:
+
+[
+GCD(2,15)=1
+]
+
+We can proceed with the algorithm.
+
+If the GCD is greater than 1, a non-trivial factor has already been found.
+
+Step 3: Find the Period
+
+Calculate the smallest positive integer (r) satisfying:
+
+[
+a^r \bmod N=1
+]
+
+For the selected values:
+
+[
+a=2,\quad N=15
+]
+
+Calculate successive powers:
+
+Power| Calculation| Result
+1| (2^1 \bmod 15)| 2
+2| (2^2 \bmod 15)| 4
+3| (2^3 \bmod 15)| 8
+4| (2^4 \bmod 15)| 1
+
+Therefore:
+
+[
+r=4
+]
+
+In a classical demonstration, these values can be calculated directly. In Shor’s quantum procedure, the period is estimated using quantum period finding.
+
+Step 4: Check Whether the Period Is Even
+
+The period must be even for the standard factor-extraction step.
+
+Here:
+
+[
+r=4
+]
+
+Since 4 is even, continue.
+
+If the period is odd, choose another value of (a) and repeat the process.
+
+Step 5: Calculate the Modular Expression
+
+Calculate:
+
+[
+a^{r/2}\bmod N
+]
+
+Substituting the values:
+
+[
+2^{4/2}\bmod 15
+]
+
+[
+=2^2\bmod 15
+]
+
+[
+=4
+]
+
+Step 6: Check the Special Condition
+
+The value must not be equal to:
+
+[
+a^{r/2}\equiv -1 \pmod N
+]
+
+For this example:
+
+[
+4\not\equiv -1\pmod{15}
+]
+
+Also, the value must not be congruent to 1 modulo N. Otherwise, select another value of (a).
+
+Step 7: Calculate the GCD
+
+Calculate the two possible factors using:
+
+[
+p=GCD(a^{r/2}-1,N)
+]
+
+[
+q=GCD(a^{r/2}+1,N)
+]
+
+Substituting the values:
+
+[
+p=GCD(4-1,15)
+]
+
+[
+p=GCD(3,15)=3
+]
+
+Similarly:
+
+[
+q=GCD(4+1,15)
+]
+
+[
+q=GCD(5,15)=5
+]
+
+Step 8: Obtain the Factors
+
+The factors are:
+
+[
+\boxed{15=3\times5}
+]
+
+Therefore, Shor’s Algorithm successfully factors 15.
+
+6. Role of Quantum Computing in Shor’s Algorithm
+
+Quantum computing plays a major role in efficiently finding the period of the modular function.
+
+The important quantum operations are:
+
+1. Initialization
+
+The quantum registers are initialized to the (|0\rangle) state.
+
+2. Hadamard Gates
+
+Hadamard gates are applied to the first register to create an equal superposition of possible input values.
+
+[
+H|0\rangle =
+\frac{|0\rangle+|1\rangle}{\sqrt2}
+]
+
+3. Modular Exponentiation
+
+The quantum circuit performs modular exponentiation:
+
+[
+f(x)=a^x\bmod N
+]
+
+This creates correlations between the input and output registers.
+
+4. Quantum Fourier Transform
+
+The QFT is applied to extract information about the periodic structure of the function.
+
+5. Measurement
+
+The quantum register is measured to obtain a classical result.
+
+6. Classical Post-processing
+
+The measured result is processed using continued fractions to estimate the period.
+
+The estimated period is then used to calculate the factors through GCD operations.
+
+7. Quantum Circuit Structure
+
+The general quantum circuit structure of Shor’s Algorithm can be represented as:
+
+Input Quantum Register
+        |
+        v
+  Hadamard Gates
+        |
+        v
+  Superposition
+        |
+        v
+Modular Exponentiation
+        |
+        v
+Quantum Fourier Transform
+        |
+        v
+    Measurement
+        |
+        v
+Continued Fraction Expansion
+        |
+        v
+   Period Finding
+        |
+        v
+  Classical GCD Calculation
+        |
+        v
+    Final Factors
+
+The modular exponentiation operation is implemented using controlled quantum operations. The QFT is applied to the appropriate register in the period-finding circuit.
+
+8. Why Is Superposition Used?
+
+Superposition allows the first register to represent many possible values of (x) at the same time.
+
+Instead of evaluating only one input value, the quantum circuit prepares a combination of possible inputs.
+
+This allows modular exponentiation to create a periodic structure in the quantum state.
+
+The QFT then uses quantum interference to make information about the period observable through measurement.
+
+9. Why Is QFT Important?
+
+The Quantum Fourier Transform is important because it helps identify the periodicity of the modular function.
+
+Without QFT, extracting the period from the quantum state would be difficult.
+
+It transforms phase information into measurement outcomes that can be processed using classical continued fractions.
+
+10. Applications of Shor’s Algorithm
+
+1. Cryptography: Demonstrates how large integer factorization could threaten RSA-based public-key cryptography on sufficiently capable quantum computers.
+2. Cybersecurity Research: Helps researchers study the security of existing encryption systems.
+3. Post-Quantum Cryptography: Motivates the development and adoption of cryptographic algorithms designed to resist quantum attacks.
+4. Quantum Algorithm Research: Provides an important example of how quantum computation can offer speedups for mathematical problems.
+
+11. Advantages of Shor’s Algorithm
+
+- Offers an exponential asymptotic speedup over the best known classical general-purpose factoring algorithms.
+- Uses quantum period finding to solve an important mathematical problem.
+- Demonstrates the practical significance of superposition, interference, and QFT.
+- Has major implications for modern cryptography.
+- Provides an important foundation for quantum algorithm research.
+
+12. Limitations of Shor’s Algorithm
+
+- Requires a sufficiently powerful and reliable quantum computer.
+- Large-scale implementations require many high-quality physical qubits.
+- Quantum noise and decoherence can affect circuit accuracy.
+- Error correction introduces significant hardware overhead.
+- The algorithm's advantage is not practically available for factoring large cryptographic numbers on today's small quantum processors.
+
+13. Classical vs Quantum Factoring
+
+Feature| Classical Factoring| Shor’s Algorithm
+Computing platform| Classical computer| Quantum computer with classical processing
+Main technique| Classical factorization methods| Quantum period finding
+Main operations| Arithmetic and number theory| Superposition, modular exponentiation, QFT
+Complexity| Best known general-purpose methods are sub-exponential| Polynomial-time quantum algorithm
+Large-number factoring| Computationally expensive| More efficient in theory with sufficiently capable hardware
+
+14. Conclusion
+
+Shor’s Algorithm is one of the most significant developments in quantum computing. It demonstrates how quantum principles can be used to solve mathematical problems more efficiently than known classical methods.
+
+The algorithm converts integer factorization into a period-finding problem and uses quantum superposition, modular exponentiation, and the Quantum Fourier Transform to estimate the period. Classical continued fractions and GCD calculations are then used to obtain the final factors.
+
+Understanding Shor’s Algorithm provides valuable insight into the relationship between quantum computing, mathematics, cryptography, and cybersecurity.
+
+Key takeaway: Shor’s Algorithm demonstrates the potential of quantum computers to transform computationally difficult problems, particularly integer factorization, and highlights the importance of preparing cryptographic systems for the quantum era.
