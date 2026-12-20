@@ -1,0 +1,333 @@
+Quantum Phase Estimation (QPE) Algorithm
+
+1. Introduction
+
+Quantum Phase Estimation (QPE) is one of the fundamental algorithms in quantum computing. It is used to estimate the phase (eigenvalue) associated with an eigenvector of a unitary operator.
+
+The algorithm plays an important role in several quantum computing applications, including Shor's factoring algorithm, quantum simulation and quantum chemistry.
+
+In classical computing, certain problems involving eigenvalues and periodicity can be computationally expensive. QPE uses quantum superposition, controlled unitary operations and the Quantum Fourier Transform (QFT) to estimate phase values.
+
+The main objective of QPE is to determine an unknown phase value represented by a quantum state.
+
+2. What Is Phase in Quantum Computing?
+
+In quantum computing, a quantum state can contain both magnitude and phase information.
+
+A general quantum state can be represented as:
+
+|ψ⟩ = α|0⟩ + β|1⟩
+
+Where:
+
+- α and β are complex probability amplitudes.
+- |0⟩ and |1⟩ are computational basis states.
+- The squared magnitudes of the amplitudes represent measurement probabilities.
+
+A phase is a value that affects the relative relationship between quantum amplitudes.
+
+For example:
+
+|ψ⟩ = (|0⟩ + e^(iθ)|1⟩) / √2
+
+Here, θ represents a relative phase.
+
+Although a global phase does not affect measurement outcomes, relative phase is important because it influences quantum interference.
+
+QPE is designed to estimate a phase encoded by a unitary operator.
+
+3. What Is a Unitary Operator?
+
+A unitary operator is a mathematical operation that transforms a quantum state while preserving its total probability.
+
+It is represented by a unitary matrix U satisfying:
+
+U†U = UU† = I
+
+Where:
+
+- U is the unitary operator.
+- U† is its conjugate transpose.
+- I is the identity matrix.
+
+In QPE, a unitary operator is applied to an eigenstate.
+
+An eigenstate |ψ⟩ of U satisfies:
+
+U|ψ⟩ = e^(2πiθ)|ψ⟩
+
+Where:
+
+- U is the unitary operator.
+- |ψ⟩ is its eigenvector.
+- θ is the unknown phase.
+- e^(2πiθ) is the corresponding eigenvalue.
+
+The purpose of QPE is to estimate θ.
+
+4. Objective of Quantum Phase Estimation
+
+The main objective of QPE is:
+
+To estimate the phase θ of an eigenvalue of a given unitary operator U when the corresponding eigenstate is available.
+
+The phase is usually represented as a binary fraction:
+
+θ = 0.θ₁θ₂θ₃...θₙ
+
+For example:
+
+θ = 0.101₂
+
+Converting it into decimal:
+
+θ = 1/2 + 0/4 + 1/8
+
+θ = 0.625
+
+The QPE algorithm estimates this phase using a set of measurement qubits.
+
+5. Quantum Circuit Structure
+
+QPE generally requires two registers:
+
+5.1 Counting Register
+
+The first register contains n qubits.
+
+Its purpose is to store the binary representation of the estimated phase.
+
+Hadamard gates are applied to these qubits to create an equal superposition of computational basis states.
+
+5.2 Eigenstate Register
+
+The second register contains the eigenstate |ψ⟩ of the unitary operator U.
+
+This register is used as the input to the controlled unitary operations.
+
+The phase information is transferred to the counting register through controlled operations.
+
+6. Working Principle of QPE
+
+The algorithm works through the following steps.
+
+Step 1: Initialize the Quantum Registers
+
+Prepare two registers:
+
+- Counting register: n qubits initialized to |0⟩.
+- Eigenstate register: prepared in the eigenstate |ψ⟩.
+
+The initial combined state is:
+
+|0⟩ⁿ|ψ⟩
+
+Step 2: Apply Hadamard Gates
+
+Apply Hadamard gates to all qubits in the counting register.
+
+The Hadamard gate transforms a qubit as:
+
+H|0⟩ = (|0⟩ + |1⟩)/√2
+
+After applying Hadamard gates, the counting register enters a superposition of all possible binary states.
+
+The combined state becomes:
+
+(1/√2ⁿ) Σₖ₌₀ⁿ⁻¹ |k⟩|ψ⟩
+
+More precisely, the summation is over k = 0 to 2ⁿ − 1.
+
+This allows the algorithm to process different powers of the unitary operator through controlled operations.
+
+Step 3: Apply Controlled Unitary Operations
+
+This is one of the most important steps in QPE.
+
+Controlled unitary operations are applied using the counting register as the control and the eigenstate register as the target.
+
+The controlled operations apply different powers of U:
+
+- First counting qubit controls U.
+- Second counting qubit controls U².
+- Third counting qubit controls U⁴.
+- Fourth counting qubit controls U⁸.
+
+In general, the powers are:
+
+U, U², U⁴, ..., U^(2ⁿ⁻¹)
+
+If the corresponding control qubit is |1⟩, the associated unitary operation is applied.
+
+If the control qubit is |0⟩, the operation is not applied.
+
+Since the target register is an eigenstate:
+
+Uᵏ|ψ⟩ = e^(2πikθ)|ψ⟩
+
+Therefore, the controlled operations encode the unknown phase into the amplitudes of the counting register.
+
+The state becomes:
+
+(1/√2ⁿ) Σₖ₌₀²ⁿ⁻¹ e^(2πikθ)|k⟩|ψ⟩
+
+Step 4: Apply Inverse Quantum Fourier Transform
+
+The inverse Quantum Fourier Transform (IQFT) is applied to the counting register.
+
+The Quantum Fourier Transform converts phase information into a computational basis representation.
+
+The inverse operation helps transform the encoded phase into a binary value that can be measured.
+
+For an n-qubit counting register, the IQFT helps convert the phase-dependent superposition into a state representing the estimated binary phase.
+
+Step 5: Measurement
+
+Finally, measure the counting register.
+
+The measurement produces an n-bit binary value representing the estimated phase.
+
+Convert the measured binary fraction into decimal form to obtain the phase estimate.
+
+For example, if the measured result is:
+
+101₂
+
+The estimated phase is:
+
+θ = 0.101₂ = 0.625
+
+Thus, the phase of the unitary operator is estimated as 0.625.
+
+7. Example of Quantum Phase Estimation
+
+Consider a unitary operator with the eigenvalue:
+
+e^(2πiθ)
+
+Assume that the unknown phase is:
+
+θ = 0.625
+
+Its binary representation is:
+
+θ = 0.101₂
+
+Suppose we use three counting qubits.
+
+The QPE circuit performs the following operations:
+
+1. Initialize the three counting qubits to |000⟩.
+2. Prepare the eigenstate in the target register.
+3. Apply Hadamard gates to the counting qubits.
+4. Apply controlled-U, controlled-U² and controlled-U⁴.
+5. Apply the inverse Quantum Fourier Transform.
+6. Measure the counting register.
+
+The expected measurement result is:
+
+Measurement| Binary Phase| Decimal Phase
+101| 0.101₂| 0.625
+
+Therefore, the estimated phase is 0.625.
+
+This example assumes an exact binary representation and ideal quantum operations. In a real implementation, noise and finite measurement shots may affect the result.
+
+8. Role of Quantum Fourier Transform (QFT)
+
+The Quantum Fourier Transform is a quantum operation that transforms a quantum state from the computational basis into a Fourier basis.
+
+It is an important component of QPE because it helps extract phase information.
+
+For an n-qubit system, the QFT can be represented as:
+
+QFT|x⟩ = (1/√N) Σᵧ₌₀ᴺ⁻¹ e^(2πixy/N)|y⟩
+
+Where:
+
+- N = 2ⁿ.
+- x represents the input state.
+- y represents the output basis state.
+
+In QPE, the inverse QFT is applied to convert the phase information into a measurable binary result.
+
+9. Important Quantum Concepts Used in QPE
+
+9.1 Superposition
+
+Superposition allows the counting register to represent multiple computational basis states simultaneously.
+
+Hadamard gates are used to prepare this state.
+
+9.2 Entanglement and Phase Kickback
+
+Controlled unitary operations create correlations between the counting and eigenstate registers.
+
+When the target is an eigenstate, the eigenvalue phase is transferred to the control register. This phenomenon is known as phase kickback.
+
+The phase information is essential for the estimation process.
+
+9.3 Controlled Gates
+
+Controlled gates apply an operation to a target qubit or register depending on the state of a control qubit.
+
+They are used to apply different powers of the unitary operator.
+
+9.4 Quantum Fourier Transform
+
+QFT and its inverse are used to process phase information and convert it into a form that can be measured.
+
+9.5 Quantum Measurement
+
+Measurement converts the quantum state into a classical binary output.
+
+The measured bitstring provides the estimated phase.
+
+10. Applications of Quantum Phase Estimation
+
+10.1 Shor's Factoring Algorithm
+
+QPE-related phase estimation techniques are important in quantum order-finding, which is a central component of Shor's algorithm.
+
+Shor's algorithm uses periodicity information to factor large integers.
+
+10.2 Quantum Chemistry
+
+QPE can be used to estimate energy eigenvalues of quantum systems, which helps researchers study molecular structures and chemical properties.
+
+10.3 Quantum Simulation
+
+It can estimate eigenvalues of operators representing physical systems and support the study of their quantum behavior.
+
+10.4 Eigenvalue Estimation
+
+QPE is directly useful for estimating eigenvalues of unitary operators when the required eigenstate can be prepared.
+
+11. Advantages of QPE
+
+- Provides a method for estimating eigenvalue phases.
+- Uses quantum superposition and interference.
+- Has important applications in quantum algorithms.
+- Can provide high phase precision with additional counting qubits.
+- Forms a foundation for advanced quantum computing applications.
+
+12. Limitations of QPE
+
+- Requires the ability to prepare an appropriate eigenstate.
+- Requires controlled implementations of powers of the unitary operator.
+- Circuit depth can become large.
+- Sensitive to quantum hardware noise.
+- More counting qubits are needed for greater precision.
+- Repeated measurements may be necessary to obtain reliable estimates.
+
+13. Conclusion
+
+Quantum Phase Estimation is a fundamental quantum algorithm that estimates the phase associated with an eigenvalue of a unitary operator.
+
+It works by preparing a superposition in a counting register, applying controlled powers of a unitary operator, using the inverse Quantum Fourier Transform and measuring the resulting state.
+
+The algorithm demonstrates important quantum computing principles such as superposition, phase kickback, controlled operations, interference and quantum measurement.
+
+QPE is particularly important because it forms the basis of several advanced quantum algorithms, including the order-finding component of Shor's algorithm and quantum phase-based energy estimation methods.
+
+Understanding QPE provides a strong foundation for studying advanced quantum algorithms and their real-world applications.
