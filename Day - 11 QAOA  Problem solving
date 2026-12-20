@@ -1,0 +1,333 @@
+Shortest Path Finder Using Quantum Approximate Optimization Algorithm (QAOA)
+
+1. Introduction
+
+The Quantum Approximate Optimization Algorithm (QAOA) is a hybrid quantum-classical algorithm designed to solve combinatorial optimization problems. It combines quantum circuits with classical optimization techniques to search for good solutions to complex problems.
+
+One practical application of QAOA is finding the shortest path between two locations in a network.
+
+The Shortest Path Finder problem involves identifying a path between a given source node and destination node while minimizing the total distance or travel cost.
+
+In this project, QAOA is used to formulate and explore possible paths using quantum circuits, while a classical optimizer helps improve the solution.
+
+2. Problem Statement
+
+In a network consisting of multiple interconnected locations, finding the shortest path between a source and destination can become challenging when several possible routes are available.
+
+Each connection between two locations has an associated weight representing distance, time or travel cost.
+
+The objective is to identify the path from the source node to the destination node that has the minimum total weight.
+
+Proposed Problem Statement:
+
+"To develop a quantum-based shortest path finder using the Quantum Approximate Optimization Algorithm (QAOA) that identifies an optimal or near-optimal route between two nodes in a weighted graph by minimizing the total path cost."
+
+3. Objectives
+
+- Represent a network using graph theory.
+- Identify possible paths between a source and destination.
+- Formulate the shortest path problem as a combinatorial optimization problem.
+- Apply QAOA to explore possible path combinations.
+- Minimize the total path cost using a hybrid quantum-classical approach.
+- Compare the QAOA solution with a classical shortest path algorithm.
+
+4. Basic Concepts
+
+4.1 Graph Theory
+
+Graph theory is used to represent networks consisting of interconnected locations.
+
+A graph contains:
+
+- Vertices (Nodes): Represent locations or points in a network.
+- Edges: Represent connections between locations.
+- Weights: Represent the distance or cost associated with each connection.
+
+For example, consider a network with four nodes: A, B, C and D.
+
+Possible connections:
+
+- A to B = 4
+- A to C = 2
+- B to D = 5
+- C to D = 3
+
+The objective is to find the minimum-cost path from A to D.
+
+Possible paths include:
+
+- A → B → D = 4 + 5 = 9
+- A → C → D = 2 + 3 = 5
+
+Therefore, the shortest path is A → C → D, with a total cost of 5.
+
+4.2 Combinatorial Optimization
+
+Combinatorial optimization involves finding the best solution from a finite set of possible combinations.
+
+In this problem, different combinations of edges represent possible routes between the source and destination.
+
+The algorithm aims to select a valid combination of edges that produces the minimum total path cost.
+
+4.3 Binary Variables
+
+Each edge is represented using a binary variable:
+
+- xₑ = 1 means the edge is selected.
+- xₑ = 0 means the edge is not selected.
+
+For example, if the path A → C → D is selected, the corresponding edge variables for A–C and C–D are set to 1, while unused edges are set to 0.
+
+4.4 Cost Function
+
+The cost function calculates the total weight of the selected edges.
+
+It is represented as:
+
+C(x) = Σ wₑxₑ
+
+Where:
+
+- wₑ represents the weight of an edge.
+- xₑ represents whether the edge is selected.
+- C(x) represents the total path cost.
+
+The objective is to minimize C(x).
+
+However, the cost function alone is insufficient because it might select disconnected edges or invalid paths. Therefore, path constraints must also be included.
+
+5. How QAOA Works
+
+QAOA consists of a quantum circuit and a classical optimization process.
+
+Its main components are:
+
+5.1 Initial Quantum State
+
+The algorithm starts by preparing qubits in an initial quantum state.
+
+Hadamard gates are commonly applied to the qubits to create a superposition of possible binary assignments.
+
+This allows the quantum circuit to represent multiple candidate edge-selection combinations.
+
+5.2 Cost Hamiltonian
+
+The cost Hamiltonian represents the optimization objective.
+
+For the shortest path problem, it is constructed using:
+
+- The total weight of selected edges.
+- Penalty terms for violating path constraints.
+
+The Hamiltonian assigns energy values to different candidate solutions.
+
+Valid paths with lower total costs should have lower energy values than more expensive valid paths.
+
+5.3 Mixer Hamiltonian
+
+The mixer Hamiltonian helps explore different candidate solutions by changing the quantum state.
+
+A common QAOA mixer is:
+
+Hₘ = Σ Xᵢ
+
+Here, Xᵢ represents the Pauli-X operator acting on the corresponding qubit.
+
+The mixer is used together with the cost Hamiltonian to explore the solution space.
+
+A standard X mixer can also produce invalid edge combinations, so constraints must be checked. More advanced constraint-preserving mixers can be used when needed.
+
+5.4 Parameterized Quantum Circuit
+
+QAOA alternates between cost and mixer operations.
+
+Two important parameters are:
+
+- γ (Gamma): Controls the cost Hamiltonian operation.
+- β (Beta): Controls the mixer Hamiltonian operation.
+
+The circuit applies these operations in alternating layers.
+
+The number of layers is represented by p. Increasing p provides a more expressive circuit but also increases computational requirements.
+
+5.5 Classical Optimization
+
+After the quantum circuit produces measurement results, a classical optimizer evaluates the expected cost.
+
+It updates the parameters γ and β to improve the objective value.
+
+This process continues until a stopping condition is reached.
+
+Examples of classical optimizers include COBYLA and SPSA.
+
+5.6 Measurement
+
+After optimization, the quantum circuit is measured to obtain binary bitstrings.
+
+Each bitstring represents a possible selection of edges.
+
+The selected edges are decoded and checked to determine whether they form a valid path from the source to the destination.
+
+Among the valid candidate paths, the one with the minimum total cost is selected.
+
+6. Proposed Solution Approach
+
+The implementation can be divided into the following stages.
+
+Step 1: Define the Network
+
+Create a weighted graph containing multiple nodes and connections.
+
+Assign a distance or cost to each edge.
+
+Select the source and destination nodes.
+
+Step 2: Generate Binary Variables
+
+Assign one binary variable to every edge.
+
+Each variable indicates whether the corresponding edge is included in the selected path.
+
+Step 3: Formulate the Optimization Problem
+
+Construct the objective function to minimize the total edge weight.
+
+Add flow-conservation constraints to ensure that the selected edges form a path.
+
+For a directed graph:
+
+- At the source node, outgoing flow minus incoming flow must equal 1.
+- At the destination node, incoming flow minus outgoing flow must equal 1.
+- At every intermediate node, incoming and outgoing flow must be equal.
+
+These conditions can be represented using:
+
+Σ(outgoing xₑ) − Σ(incoming xₑ) = bᵥ
+
+Where:
+
+- bᵥ = 1 for the source.
+- bᵥ = −1 for the destination.
+- bᵥ = 0 for intermediate nodes.
+
+The constraints are incorporated into the objective using penalty terms:
+
+C(x) = Σ wₑxₑ + AΣᵥ(flowᵥ − bᵥ)²
+
+Here, A is a penalty coefficient chosen large enough to discourage invalid paths.
+
+For networks with positive edge weights, minimizing the total cost discourages unnecessary cycles. Additional restrictions or validation may be required for more complex graph structures.
+
+Step 4: Convert the Problem into a QAOA Hamiltonian
+
+Convert the binary optimization formulation into a Hamiltonian using the relationship:
+
+xᵢ = (1 − Zᵢ) / 2
+
+Here, Zᵢ is the Pauli-Z operator.
+
+This converts the classical binary objective into a form that can be implemented using quantum operations.
+
+Step 5: Build the Quantum Circuit
+
+- Initialize the qubits.
+- Apply Hadamard gates to prepare the initial superposition.
+- Apply the cost Hamiltonian.
+- Apply the mixer Hamiltonian.
+- Repeat the operations according to the selected QAOA depth p.
+
+Step 6: Optimize Circuit Parameters
+
+Use a classical optimizer to update gamma and beta.
+
+Evaluate the objective function for the measured candidate solutions and improve the parameters over multiple iterations.
+
+Step 7: Measure and Decode the Results
+
+Measure the qubits and obtain binary bitstrings.
+
+Convert the bitstrings into selected edges.
+
+Check whether the selected edges form a valid source-to-destination path.
+
+Calculate the total path cost for every valid candidate.
+
+Step 8: Identify the Shortest Path
+
+Select the valid path with the minimum total weight.
+
+Display the selected route, its total cost and the other candidate routes for comparison.
+
+7. Overall Workflow
+
+1. Input the network and edge weights.
+2. Select source and destination.
+3. Represent the network as a weighted graph.
+4. Generate binary variables for edges.
+5. Construct the cost function and path constraints.
+6. Convert the objective into a QAOA Hamiltonian.
+7. Initialize the quantum circuit.
+8. Apply cost and mixer Hamiltonians.
+9. Optimize circuit parameters using a classical optimizer.
+10. Measure the quantum circuit.
+11. Decode and validate candidate paths.
+12. Display the minimum-cost valid path.
+
+8. Technologies Required
+
+Component| Technology
+Programming language| Python
+Quantum framework| Qiskit
+Quantum simulator| Qiskit Aer
+Graph representation| NetworkX
+Optimization| SciPy / Qiskit Optimization
+Classical comparison| Dijkstra's Algorithm
+Frontend| Streamlit
+Visualization| Matplotlib / NetworkX
+
+9. Expected Output
+
+The proposed system should display:
+
+- The network graph with nodes and weighted connections.
+- The selected source and destination.
+- Candidate paths generated by the algorithm.
+- The shortest valid path.
+- The total distance or cost of the selected path.
+- A comparison between the QAOA solution and the classical Dijkstra solution.
+
+For the example network:
+
+Path| Total Cost
+A → B → D| 9
+A → C → D| 5
+
+Shortest Path: A → C → D
+
+Minimum Cost: 5
+
+10. Advantages
+
+- Demonstrates the application of quantum computing to a practical optimization problem.
+- Combines quantum circuits with classical optimization.
+- Can be tested using a quantum simulator.
+- Supports visualization and comparison with classical algorithms.
+- Can be extended to transportation, communication and routing networks.
+
+11. Limitations
+
+- QAOA does not guarantee the global optimum for every circuit depth or parameter setting.
+- Quantum simulation becomes computationally expensive as the number of qubits increases.
+- Selecting appropriate penalty coefficients is important for obtaining valid paths.
+- The QAOA solution may be less efficient than classical shortest path algorithms for small networks.
+- Hardware noise and limited qubit availability can affect real quantum hardware results.
+
+12. Conclusion
+
+The Shortest Path Finder using QAOA demonstrates how quantum computing can be applied to graph-based optimization problems.
+
+By representing a network as a weighted graph, formulating the shortest path objective as a binary optimization problem and implementing it through parameterized quantum circuits, QAOA can explore possible routes and identify low-cost valid solutions.
+
+The combination of quantum processing and classical parameter optimization provides a practical learning experience in hybrid quantum-classical computing.
+
+The project also helps understand important quantum concepts such as superposition, Hamiltonians, parameterized circuits, quantum measurement and classical optimization.
